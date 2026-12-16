@@ -6,6 +6,7 @@
 
     <application
         android:allowBackup="false"
+        android:usesCleartextTraffic="true"
         android:label="WiFi Remote Receiver"
         android:theme="@android:style/Theme.Material.NoActionBar">
 
@@ -19,5 +20,6 @@
             </intent-filter>
 
         </activity>
+
     </application>
 </manifest>
