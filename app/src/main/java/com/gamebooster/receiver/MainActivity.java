@@ -4,10 +4,14 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.view.Gravity;
-import android.widget.TextView;
+import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 public class MainActivity extends Activity {
+
+    TextView status;
+    Button allow, reject;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,22 +25,34 @@ public class MainActivity extends Activity {
 
         TextView title = new TextView(this);
         title.setText("WiFi Remote Receiver");
-        title.setTextSize(26);
+        title.setTextSize(25);
         title.setTextColor(Color.WHITE);
         title.setGravity(Gravity.CENTER);
 
-        TextView status = new TextView(this);
-        status.setText(
-            "\nReceiver Status: Ready\n\n" +
-            "Waiting for connection...\n\n" +
-            "No device connected"
-        );
+        status = new TextView(this);
+        status.setText("Receiver Ready\nNo device connected");
         status.setTextSize(18);
         status.setTextColor(Color.GREEN);
         status.setGravity(Gravity.CENTER);
 
+        allow = new Button(this);
+        allow.setText("ALLOW CONNECTION");
+
+        reject = new Button(this);
+        reject.setText("REJECT / DISCONNECT");
+
+        allow.setOnClickListener(v ->
+            status.setText("Connection approved locally.\nNetwork pairing not implemented yet.")
+        );
+
+        reject.setOnClickListener(v ->
+            status.setText("Connection rejected.\nNo device connected.")
+        );
+
         layout.addView(title);
         layout.addView(status);
+        layout.addView(allow);
+        layout.addView(reject);
 
         setContentView(layout);
     }
